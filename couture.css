@@ -258,11 +258,45 @@ body.is-lang-switching [data-i18n-title] {
   opacity: 0;
 }
 
+/* Final 1% Micro-Polishes */
+@keyframes closingBreath {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+.closing-twilight-img {
+  filter: sepia(0.14) saturate(1.12) brightness(0.95) contrast(1.03);
+  transform-origin: center 50%;
+  animation: closingBreath 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.5rem;
+}
+
+input,
+textarea {
+  transition: border-color 300ms var(--ease-couture);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rsvp-drawer,
   [data-i18n],
   [data-i18n-title],
-  .lang-bar {
+  .lang-bar,
+  input,
+  textarea {
     transition: none;
+  }
+  .closing-twilight-img {
+    animation: none;
   }
 }
