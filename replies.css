@@ -1,0 +1,199 @@
+/* ==========================================================================
+   CĂTĂLINA & BOGDAN · Private RSVP Replies Page (Exact Lovable Aesthetic)
+   Harmonized 1:1 with styles.css (--cream, --paper, --burgundy, --gold-deep)
+   ========================================================================== */
+
+.salon-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.salon-main {
+  flex: 1;
+}
+
+.salon-topbar {
+  background: var(--burgundy-deep);
+  border-bottom: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
+  color: var(--cream);
+}
+
+.salon-topbar-inner {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.salon-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.salon-kpi-card {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+}
+
+.salon-kpi-card--hero {
+  grid-column: 1 / -1;
+}
+
+.salon-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: stretch;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+}
+
+.salon-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.salon-filter-btn {
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 55%, transparent);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.salon-filter-btn:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+.salon-filter-btn[aria-pressed="true"] {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--cream);
+}
+
+.salon-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.salon-actions-primary {
+  grid-column: 1 / -1;
+}
+
+.reply-card {
+  position: relative;
+  padding: 1.6rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reply-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reply-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.reply-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-caps);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.reply-badge--yes {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.reply-badge--no {
+  background: var(--paper);
+  color: var(--muted-foreground);
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 35%, transparent);
+}
+
+.reply-badge--meta {
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 50%, transparent);
+  color: var(--gold-deep);
+}
+
+.reply-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 1.5rem;
+}
+
+.reply-note {
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.salon-demo-note {
+  border-left: 2px solid var(--gold-deep);
+  background: var(--paper);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 640px) {
+  .salon-kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .salon-kpi-card--hero {
+    grid-column: auto;
+  }
+
+  .salon-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .salon-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .salon-actions-primary {
+    grid-column: auto;
+  }
+
+  .reply-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

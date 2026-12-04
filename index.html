@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cătălina &amp; Bogdan · 28.05.2027</title>
+  <meta name="theme-color" content="#5a1a26" />
+  <meta name="description" content="Vă invităm să ne fiți aproape în ziua în care dragostea noastră devine o promisiune pentru o viață. Vineri, 28 mai 2027 · Dal Contadino, Padova." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Cătălina &amp; Bogdan · 28.05.2027" />
+  <meta property="og:description" content="Invitația noastră de nuntă · Padova, 28 mai 2027" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cătălina &amp; Bogdan · 28.05.2027" />
+  <meta name="twitter:description" content="Invitația noastră de nuntă · Padova, 28 mai 2027" />
+  <meta name="twitter:image" content="assets/images/og-share.jpg" />
+
+  <!-- Fonts (Exact Lovable Typography: Cormorant Garamond · Cormorant SC · Pinyon Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Cormorant+SC:wght@400;500&amp;family=Pinyon+Script&amp;display=block" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-root" lang="ro" class="min-h-screen bg-cream text-ink">
+    <!-- Language Switcher -->
+    <nav aria-label="Language" class="absolute top-4 right-4 z-40 flex rounded-full border border-gold/40 bg-burgundy-deep/70 p-1 backdrop-blur-md">
+      <a class="rounded-full px-3 py-1 font-caps text-xs tracking-[0.2em] uppercase transition-colors bg-gold text-burgundy-deep" href="?lang=ro" data-lang="ro">ro</a>
+      <a class="rounded-full px-3 py-1 font-caps text-xs tracking-[0.2em] uppercase transition-colors text-cream/80 hover:text-cream" href="?lang=en" data-lang="en">en</a>
+      <a class="rounded-full px-3 py-1 font-caps text-xs tracking-[0.2em] uppercase transition-colors text-cream/80 hover:text-cream" href="?lang=it" data-lang="it">it</a>
+    </nav>
+
+    <!-- 01 · Hero -->
+    <header class="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 py-24">
+      <video
+        id="hero-video"
+        class="absolute inset-0 h-full w-full object-cover"
+        src="assets/video/venue_film.mp4"
+        poster="assets/images/venue_poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+      <div class="absolute inset-0 bg-(image:--scrim)"></div>
+      <noscript><style>.hero-line{opacity:1!important;translate:none!important}</style></noscript>
+
+      <div id="hero-content" data-ready="false" class="group relative text-center text-cream [text-shadow:0_2px_18px_color-mix(in_oklab,black_45%,transparent)]">
+        <p class="hero-line font-caps text-xs tracking-[0.4em] uppercase sm:text-sm" data-i18n="heroKicker">Ne căsătorim</p>
+        <h1 class="hero-line [transition-delay:250ms] mt-5 font-script text-[4rem] leading-[1.25] sm:text-8xl">
+          Cătălina<span class="block py-1 font-serif text-[0.7em] leading-[1.3] font-light italic">&amp;</span>Bogdan
+        </h1>
+        <p class="hero-line [transition-delay:650ms] mt-6 font-serif text-2xl tracking-[0.3em] sm:text-3xl">28 · 05 · 2027</p>
+        <p class="hero-line [transition-delay:850ms] mt-3 font-caps text-xs tracking-[0.3em] uppercase sm:text-sm">Dal Contadino · Vò, Padova</p>
+      </div>
+
+      <a href="#story" class="absolute bottom-8 left-1/2 -translate-x-1/2 font-caps text-[0.65rem] tracking-[0.35em] text-cream/85 uppercase">
+        <span id="hero-scroll" data-ready="false" class="hero-line block [transition-delay:1300ms]" data-i18n="scroll">Derulează</span>
+      </a>
+    </header>
+
+    <!-- 02 · Couple Photo (#story) -->
+    <section id="story" class="bg-cream px-6 pt-20 pb-8 sm:pt-28">
+      <div class="reveal mx-auto max-w-sm" data-shown="false">
+        <figure class="relative bg-paper p-3 shadow-card">
+          <img
+            src="assets/images/couple_lake.jpg"
+            alt="Cătălina &amp; Bogdan"
+            loading="lazy"
+            decoding="async"
+            width="1100"
+            height="1650"
+            class="block aspect-[2/3] w-full object-cover"
+          />
+          <svg class="pointer-events-none absolute inset-0 h-full w-full" data-ornate-frame="var(--gold-light)" aria-hidden="true"></svg>
+        </figure>
+        <p class="mt-8 text-center font-script text-4xl text-gold-deep" data-i18n="photoLine">Povestea noastră continuă cu voi</p>
+      </div>
+    </section>
+
+    <!-- 03 · Formal Invitation (#invite) -->
+    <section id="invite" class="paper-grain px-6 py-24 text-center sm:py-32">
+      <div class="reveal mx-auto max-w-xl" data-shown="false">
+        <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep" aria-hidden="true">
+          <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+          <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+          <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+          <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+          <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+        </svg>
+
+        <p class="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
+          <span data-i18n="intro1">Fiecare dintre voi a lăsat ceva în povestea noastră.</span><br />
+          <span data-i18n="intro2">Unii ne-ați văzut crescând, alții ați crescut alături de noi.</span>
+        </p>
+        <p class="mt-6 text-xl leading-relaxed text-ink sm:text-2xl" data-i18n="intro3">De aceea, cea mai importantă pagină vrem s-o scriem împreună cu voi.</p>
+
+        <p class="mt-10 font-caps text-xs tracking-[0.35em] text-gold-deep uppercase" data-i18n="couple">Mirii</p>
+        <p class="mt-2 font-script text-6xl leading-[1.3] text-gold-deep sm:text-7xl">
+          Cătălina <span class="block py-1 font-serif text-[0.7em] leading-[1.3] font-light italic">&amp;</span> Bogdan
+        </p>
+        <p class="mx-auto mt-6 max-w-md text-xl leading-relaxed italic text-ink sm:text-2xl" data-i18n="invite">vă invităm să ne fiți aproape în ziua în care dragostea noastră devine o promisiune pentru o viață.</p>
+
+        <div class="mt-12 space-y-1">
+          <p class="font-caps text-2xl tracking-[0.15em] text-ink" data-i18n="dateLong">Vineri, 28 Mai 2027</p>
+          <p class="font-caps text-xl tracking-[0.15em] text-ink/80" data-i18n="hour">Ora 16:30</p>
+          <p class="pt-4 font-caps text-3xl tracking-[0.12em] text-burgundy">Dal Contadino</p>
+          <p class="font-caps text-sm tracking-[0.15em] text-muted-foreground">Via Monte Venda 3135, 35030 Vò, Padova</p>
+        </div>
+
+        <p class="mt-10 font-script text-4xl text-gold-deep" data-i18n="withLove">Cu drag vă așteptăm!</p>
+      </div>
+    </section>
+
+    <!-- 04 · Countdown -->
+    <section class="px-6 py-20 sm:py-28 bg-paper">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="mb-10 text-center">
+          <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="countdownTitle">Numărăm zilele</h2>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+
+        <div class="mx-auto grid max-w-md grid-cols-4 gap-2 sm:gap-4">
+          <div class="relative flex flex-col items-center py-3">
+            <span id="cd-days" class="font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">–</span>
+            <span class="mt-1 font-caps text-[11px] tracking-[0.25em] text-gold-deep uppercase" data-i18n="days">zile</span>
+            <span class="absolute top-1/2 right-[-4px] h-8 w-px -translate-y-1/2 bg-gold/50 sm:right-[-8px]"></span>
+          </div>
+          <div class="relative flex flex-col items-center py-3">
+            <span id="cd-hours" class="font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">–</span>
+            <span class="mt-1 font-caps text-[11px] tracking-[0.25em] text-gold-deep uppercase" data-i18n="hours">ore</span>
+            <span class="absolute top-1/2 right-[-4px] h-8 w-px -translate-y-1/2 bg-gold/50 sm:right-[-8px]"></span>
+          </div>
+          <div class="relative flex flex-col items-center py-3">
+            <span id="cd-minutes" class="font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">–</span>
+            <span class="mt-1 font-caps text-[11px] tracking-[0.25em] text-gold-deep uppercase" data-i18n="minutes">minute</span>
+            <span class="absolute top-1/2 right-[-4px] h-8 w-px -translate-y-1/2 bg-gold/50 sm:right-[-8px]"></span>
+          </div>
+          <div class="relative flex flex-col items-center py-3">
+            <span id="cd-seconds" class="font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">–</span>
+            <span class="mt-1 font-caps text-[11px] tracking-[0.25em] text-gold-deep uppercase" data-i18n="seconds">secunde</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Schedule -->
+    <section class="px-6 py-20 sm:py-28 bg-cream">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="mb-10 text-center">
+          <p class="font-caps text-sm tracking-[0.3em] text-gold-deep uppercase" data-i18n="dayKicker">Vineri, 28 mai</p>
+          <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="dayTitle">Programul zilei</h2>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+
+        <ol class="relative mx-auto max-w-md">
+          <span class="absolute top-2 bottom-2 left-[5.25rem] w-px bg-gold/60" aria-hidden="true"></span>
+          <li class="relative grid grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0">
+            <span class="pt-0.5 text-right font-serif text-xl text-burgundy tabular-nums">13:00</span>
+            <span class="flex justify-center pt-2"><span class="block rotate-45 border border-gold-deep h-2 w-2 bg-cream"></span></span>
+            <div class="min-w-0">
+              <p class="font-caps text-lg tracking-[0.08em] text-ink" data-i18n="s1t">Plecarea autocarului</p>
+              <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="s1d">Din centrul orașului Padova (punctul exact de întâlnire va fi anunțat).</p>
+            </div>
+          </li>
+          <li class="relative grid grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0">
+            <span class="pt-0.5 text-right font-serif text-xl text-burgundy tabular-nums">14:00</span>
+            <span class="flex justify-center pt-2"><span class="block rotate-45 border border-gold-deep h-3 w-3 bg-gold"></span></span>
+            <div class="min-w-0">
+              <p class="font-caps text-lg tracking-[0.08em] text-ink" data-i18n="s2t">Cununia religioasă</p>
+              <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="s2d">Biserica Ortodoxă „Nașterea Maicii Domnului”, Padova.</p>
+            </div>
+          </li>
+          <li class="relative grid grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0">
+            <span class="pt-0.5 text-right font-serif text-xl text-burgundy tabular-nums">15:30</span>
+            <span class="flex justify-center pt-2"><span class="block rotate-45 border border-gold-deep h-2 w-2 bg-cream"></span></span>
+            <div class="min-w-0">
+              <p class="font-caps text-lg tracking-[0.08em] text-ink" data-i18n="s3t">Spre Dal Contadino</p>
+              <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="s3d">Autocarul vă duce de la biserică la locul petrecerii, pe dealurile Colli Euganei.</p>
+            </div>
+          </li>
+          <li class="relative grid grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0">
+            <span class="pt-0.5 text-right font-serif text-xl text-burgundy tabular-nums">16:30</span>
+            <span class="flex justify-center pt-2"><span class="block rotate-45 border border-gold-deep h-3 w-3 bg-gold"></span></span>
+            <div class="min-w-0">
+              <p class="font-caps text-lg tracking-[0.08em] text-ink" data-i18n="s4t">Petrecerea</p>
+              <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="s4d">Aperitiv, cină și dans sub cerul liber.</p>
+            </div>
+          </li>
+          <li class="relative grid grid-cols-[4.5rem_1.5rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0">
+            <span class="pt-0.5 text-right font-serif text-xl text-burgundy tabular-nums" data-i18n="lateNight">La final</span>
+            <span class="flex justify-center pt-2"><span class="block rotate-45 border border-gold-deep h-2 w-2 bg-cream"></span></span>
+            <div class="min-w-0">
+              <p class="font-caps text-lg tracking-[0.08em] text-ink" data-i18n="s5t">Întoarcerea</p>
+              <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="s5d">Autocarul vă aduce înapoi în centrul orașului Padova.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 · Outdoor / Footwear Banner -->
+    <section class="relative overflow-hidden px-6 py-28 sm:py-36">
+      <img src="assets/images/venue_hills.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-(image:--scrim-strong)"></div>
+      <div class="reveal relative mx-auto max-w-md text-center text-cream" data-shown="false">
+        <svg viewBox="0 0 48 48" class="mx-auto h-10 w-10 text-gold-light" aria-hidden="true">
+          <path d="M24 44 C 24 30, 24 22, 24 14 M24 26 C 16 24, 12 18, 12 10 C 20 12, 24 18, 24 26 M24 22 C 32 20, 36 14, 36 6 C 28 8, 24 14, 24 22" fill="none" stroke="currentColor" stroke-width="1.3"></path>
+        </svg>
+        <h2 class="mt-4 font-script text-5xl leading-tight sm:text-6xl" data-i18n="outTitle">Totul, sub cerul liber</h2>
+        <p class="mt-6 text-xl leading-relaxed" data-i18n="outBody">Întreaga petrecere va avea loc în aer liber, iar o parte se va desfășura în grădină, pe iarbă.</p>
+        <p class="mt-6 border-t border-gold/40 pt-6 text-lg leading-relaxed italic text-gold-light" data-i18n="outTip">Doamnelor, vă recomandăm încălțăminte comodă.</p>
+      </div>
+    </section>
+
+    <!-- 07 · Venues / Places -->
+    <section class="px-6 py-20 sm:py-28 bg-cream">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="mb-10 text-center">
+          <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="placesTitle">Locațiile</h2>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div class="paper-grain shadow-card relative flex flex-col overflow-hidden">
+            <div class="relative h-52 overflow-hidden border-b border-gold/40">
+              <iframe
+                title="Biserica Ortodoxă „Nașterea Maicii Domnului”"
+                src="https://www.google.com/maps?q=Chiesa%20Ortodossa%20Nativit%C3%A0%20della%20Santissima%20Vergine%20Maria%20Brusegana%20Padova&amp;z=13&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="h-full w-full border-0 [filter:sepia(0.35)_saturate(0.75)_contrast(0.95)]"
+              ></iframe>
+            </div>
+            <div class="px-6 py-7 text-center">
+              <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase"><span data-i18n="church">Cununia</span> · 14:00</p>
+              <p class="mt-2 font-serif text-2xl leading-snug text-burgundy" data-i18n="churchName">Biserica Ortodoxă „Nașterea Maicii Domnului”</p>
+              <p class="mt-1 text-base text-muted-foreground" data-i18n="churchAddr">Brusegana, Padova</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa%20Ortodossa%20Nativit%C3%A0%20della%20Santissima%20Vergine%20Maria%20Brusegana%20Padova"
+                target="_blank"
+                rel="noreferrer"
+                class="mt-5 inline-block border border-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+                data-i18n="navigate"
+              >Deschide în hărți</a>
+            </div>
+          </div>
+
+          <div class="paper-grain shadow-card relative flex flex-col overflow-hidden">
+            <div class="relative h-52 overflow-hidden border-b border-gold/40">
+              <iframe
+                title="Dal Contadino"
+                src="https://www.google.com/maps?q=Dal%20Contadino%2C%20Via%20Monte%20Venda%203135%2C%2035030%20V%C3%B2%20PD&amp;z=13&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="h-full w-full border-0 [filter:sepia(0.35)_saturate(0.75)_contrast(0.95)]"
+              ></iframe>
+            </div>
+            <div class="px-6 py-7 text-center">
+              <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase"><span data-i18n="venue">Petrecerea</span> · 16:30</p>
+              <p class="mt-2 font-serif text-2xl leading-snug text-burgundy">Dal Contadino</p>
+              <p class="mt-1 text-base text-muted-foreground">Via Monte Venda 3135, 35030 Vò, Padova</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Dal%20Contadino%2C%20Via%20Monte%20Venda%203135%2C%2035030%20V%C3%B2%20PD"
+                target="_blank"
+                rel="noreferrer"
+                class="mt-5 inline-block border border-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+                data-i18n="navigate"
+              >Deschide în hărți</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Travel & Stay -->
+    <section class="px-6 py-20 sm:py-28 bg-paper">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="mb-10 text-center">
+          <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="travelTitle">Drum <span class="px-1 font-serif text-[0.7em] font-light italic">&amp;</span> cazare</h2>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+
+        <div class="mx-auto max-w-xl">
+          <h3 class="text-center font-caps text-xl tracking-[0.15em] text-burgundy" data-i18n="arriveTitle">Sosirea</h3>
+          <p class="mt-3 text-center text-lg leading-relaxed" data-i18n="arriveBody">Majoritatea dintre voi veți ateriza pe Aeroportul Veneția Marco Polo. De acolo, autobuzul direct Busitalia ajunge la Autogara din Padova în aproximativ 45 de minute.</p>
+
+          <ol class="mt-10 space-y-0">
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4">
+              <div class="flex flex-col items-center">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-deep font-serif text-lg text-burgundy">I</span>
+                <span class="w-px flex-1 border-l border-dashed border-gold-deep/70"></span>
+              </div>
+              <div class="min-w-0 pb-8">
+                <p class="pt-2.5 font-caps text-lg tracking-[0.08em]" data-i18n="arriveStep1">Aeroportul Veneția Marco Polo</p>
+                <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="arriveStep1d">Autobuzul Busitalia „Padova – Venezia Aeroporto” pleacă cam la fiecare 40 de minute, între 06:30 și 23:50.</p>
+              </div>
+            </li>
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4">
+              <div class="flex flex-col items-center">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-deep font-serif text-lg text-burgundy">II</span>
+                <span class="w-px flex-1 border-l border-dashed border-gold-deep/70"></span>
+              </div>
+              <div class="min-w-0 pb-8">
+                <p class="pt-2.5 font-caps text-lg tracking-[0.08em]" data-i18n="arriveStep2">Autogara Padova</p>
+                <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="arriveStep2d">Aproximativ 45 de minute de drum. Biletul se cumpără online sau în aeroport.</p>
+              </div>
+            </li>
+            <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4">
+              <div class="flex flex-col items-center">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-deep font-serif text-lg text-burgundy">III</span>
+              </div>
+              <div class="min-w-0 pb-8">
+                <p class="pt-2.5 font-caps text-lg tracking-[0.08em]">Hilton Garden Inn</p>
+                <p class="mt-1 text-base leading-snug text-muted-foreground" data-i18n="arriveStep3d">Cam 15 minute de mers pe jos până la hotel, pe Corso Milano.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="text-center">
+            <a
+              href="https://www.fsbusitalia.it/it/turismo/collegamenti-aeroporti/collegamento-aeroporto-di-venezia.html"
+              target="_blank"
+              rel="noreferrer"
+              class="font-caps text-xs tracking-[0.25em] text-burgundy uppercase underline decoration-gold underline-offset-4"
+              data-i18n="timetable"
+            >Vezi orarul autobuzului</a>
+          </p>
+
+          <div class="paper-grain shadow-card relative mt-14 px-7 py-10 text-center">
+            <svg class="pointer-events-none absolute inset-0 h-full w-full" data-ornate-frame="var(--gold-deep)" aria-hidden="true"></svg>
+            <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase" data-i18n="stayTitle">Cazarea recomandată</p>
+            <p class="mt-3 font-serif text-2xl text-burgundy">Hilton Garden Inn Padova City Centre</p>
+            <p class="text-base text-muted-foreground">Corso Milano 40, Padova</p>
+            <p class="mx-auto mt-4 max-w-sm text-lg leading-relaxed" data-i18n="stayBody">În inima orașului, aproape de autogară și de punctul de plecare al autocarului.</p>
+            <a
+              href="https://www.hilton.com/en/hotels/tsfpagi-hilton-garden-inn-padova-city-centre/"
+              target="_blank"
+              rel="noreferrer"
+              class="mt-6 inline-block border border-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+              data-i18n="stayLink"
+            >Vezi hotelul</a>
+          </div>
+
+          <div class="mt-10 border-y border-gold/50 py-8 text-center">
+            <p class="font-caps text-lg tracking-[0.15em] text-burgundy" data-i18n="shuttleTitle">Transport asigurat</p>
+            <p class="mx-auto mt-2 max-w-md text-lg leading-relaxed" data-i18n="shuttleBody">Ne ocupăm noi de drum în ziua nunții: din centrul Padovei la biserică, apoi la Dal Contadino și înapoi în oraș.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · RSVP (#rsvp) -->
+    <section id="rsvp" class="px-6 py-20 sm:py-28 linen">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="paper-grain shadow-card relative mx-auto max-w-lg px-7 py-14 sm:px-12">
+          <svg class="pointer-events-none absolute inset-0 h-full w-full" data-ornate-frame="var(--gold-deep)" aria-hidden="true"></svg>
+
+          <div class="mb-10 text-center">
+            <p class="font-caps text-sm tracking-[0.3em] text-gold-deep uppercase" data-i18n="rsvpKicker">Ne-ar bucura să știm dacă veți fi alături de noi.</p>
+            <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="rsvpTitle">Confirmă prezența</h2>
+            <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+              <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+              <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+              <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+              <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+              <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+            </svg>
+          </div>
+
+          <form id="rsvp-form" class="space-y-8" novalidate>
+            <input type="checkbox" name="botcheck" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" tabindex="-1" autocomplete="off" />
+
+            <label class="block">
+              <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" data-i18n="fName">Nume și prenume</span>
+              <input
+                id="rsvp-name"
+                class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink placeholder:text-muted-foreground/60 focus:border-burgundy focus:outline-hidden"
+                maxlength="120"
+                autocomplete="name"
+                value=""
+              />
+            </label>
+
+            <div>
+              <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" id="attend-l" data-i18n="fAttend">Veți fi alături de noi?</span>
+              <div role="radiogroup" aria-labelledby="attend-l" class="mt-3 flex gap-3">
+                <button type="button" role="radio" aria-checked="false" data-attend="yes" class="min-h-12 flex-1 border px-3 py-2 font-serif text-lg transition-colors border-gold-deep/50 text-ink hover:border-burgundy" data-i18n="yes">Da, cu drag</button>
+                <button type="button" role="radio" aria-checked="false" data-attend="no" class="min-h-12 flex-1 border px-3 py-2 font-serif text-lg transition-colors border-gold-deep/50 text-ink hover:border-burgundy" data-i18n="no">Din păcate, nu</button>
+              </div>
+            </div>
+
+            <!-- Conditional Attending Fields -->
+            <div id="attending-fields" class="space-y-8" hidden>
+              <div>
+                <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" data-i18n="fCount">Câte persoane (inclusiv tu)?</span>
+                <div class="mt-3 flex items-center justify-center gap-6">
+                  <button type="button" id="count-dec" aria-label="−" class="h-11 w-11 rounded-full border border-gold-deep/60 text-2xl text-burgundy">−</button>
+                  <span id="count-val" class="w-10 text-center font-serif text-4xl text-burgundy tabular-nums">1</span>
+                  <button type="button" id="count-inc" aria-label="+" class="h-11 w-11 rounded-full border border-gold-deep/60 text-2xl text-burgundy">+</button>
+                </div>
+              </div>
+
+              <label id="companions-field" class="block" hidden>
+                <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" data-i18n="fGuests">Numele însoțitorilor</span>
+                <input
+                  id="rsvp-companions"
+                  class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink placeholder:text-muted-foreground/60 focus:border-burgundy focus:outline-hidden"
+                  maxlength="600"
+                  value=""
+                />
+              </label>
+
+              <label class="block">
+                <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" data-i18n="fDiet">Restricții alimentare sau alergii</span>
+                <input
+                  id="rsvp-dietary"
+                  class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink placeholder:text-muted-foreground/60 focus:border-burgundy focus:outline-hidden"
+                  maxlength="600"
+                  value=""
+                />
+              </label>
+
+              <div>
+                <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" id="shuttle-l" data-i18n="fShuttle">Veți folosi autocarul?</span>
+                <div role="radiogroup" aria-labelledby="shuttle-l" class="mt-3 flex gap-3">
+                  <button type="button" role="radio" aria-checked="true" data-shuttle="yes" class="min-h-12 flex-1 border px-3 py-2 font-serif text-lg transition-colors border-burgundy bg-burgundy text-cream" data-i18n="shuttleYes">Da</button>
+                  <button type="button" role="radio" aria-checked="false" data-shuttle="no" class="min-h-12 flex-1 border px-3 py-2 font-serif text-lg transition-colors border-gold-deep/50 text-ink hover:border-burgundy" data-i18n="shuttleNo">Nu, venim singuri</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="block">
+              <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase" data-i18n="fMsg">Un gând pentru miri (opțional)</span>
+              <textarea
+                id="rsvp-message"
+                class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink placeholder:text-muted-foreground/60 focus:border-burgundy focus:outline-hidden min-h-24 resize-none"
+                maxlength="1500"
+              ></textarea>
+            </label>
+
+            <p id="rsvp-error" role="alert" class="text-center text-destructive" hidden></p>
+
+            <button
+              type="submit"
+              id="rsvp-submit"
+              class="w-full bg-burgundy py-4 font-caps text-sm tracking-[0.3em] text-cream uppercase transition-colors hover:bg-burgundy-deep disabled:opacity-60"
+              data-i18n="send"
+            >Trimite confirmarea</button>
+          </form>
+
+          <!-- RSVP Success State -->
+          <div id="rsvp-success" class="py-10 text-center" hidden>
+            <p id="rsvp-thanks" class="font-script text-6xl text-burgundy">Mulțumim!</p>
+            <p id="rsvp-thanks-body" class="mt-4 text-xl text-ink">Abia așteptăm să sărbătorim împreună.</p>
+            <button
+              type="button"
+              id="rsvp-again"
+              class="mt-8 font-caps text-xs tracking-[0.25em] text-gold-deep uppercase underline underline-offset-4"
+              data-i18n="again"
+            >Trimite încă un răspuns</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Save the Date -->
+    <section class="px-6 py-20 sm:py-28 bg-paper text-center">
+      <div class="reveal mx-auto max-w-3xl" data-shown="false">
+        <div class="mb-10 text-center">
+          <h2 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl" data-i18n-title="calTitle">Salvează data</h2>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+
+        <p class="text-lg" data-i18n="calBody">Adaugă ambele momente ale zilei în calendarul tău.</p>
+        <div class="mx-auto mt-8 grid max-w-sm gap-3">
+          <button
+            type="button"
+            id="btn-ics"
+            class="block w-full border border-burgundy px-4 py-3.5 text-center font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+            data-i18n="calApple"
+          >Apple / Outlook</button>
+          <a
+            id="btn-gcal-c"
+            class="block w-full border border-burgundy px-4 py-3.5 text-center font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+            target="_blank"
+            rel="noreferrer"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Cununia+religioas%C4%83+%C2%B7+C%C4%83t%C4%83lina+%26+Bogdan&amp;dates=20270528T120000Z%2F20270528T133000Z&amp;location=Chiesa+Ortodossa+della+Nativit%C3%A0+di+Santissima+Vergine+Maria%2C+Brusegana%2C+Padova&amp;details=C%C4%83t%C4%83lina+%26+Bogdan"
+            data-i18n="calGoogleC"
+          >Google · Cununia</a>
+          <a
+            id="btn-gcal-r"
+            class="block w-full border border-burgundy px-4 py-3.5 text-center font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
+            target="_blank"
+            rel="noreferrer"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nunta+C%C4%83t%C4%83lina+%26+Bogdan+%C2%B7+Dal+Contadino&amp;dates=20270528T143000Z%2F20270528T220000Z&amp;location=Dal+Contadino%2C+Via+Monte+Venda+3135%2C+35030+V%C3%B2+%28PD%29&amp;details=C%C4%83t%C4%83lina+%26+Bogdan"
+            data-i18n="calGoogleR"
+          >Google · Petrecerea</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Closing Banner -->
+    <section class="relative flex min-h-[80svh] items-center justify-center overflow-hidden px-6 py-24">
+      <img src="assets/images/venue_poster.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-(image:--scrim)"></div>
+      <div id="closing-reveal" data-ready="false" class="relative text-center text-cream [text-shadow:0_2px_18px_color-mix(in_oklab,black_45%,transparent)]">
+        <div class="hero-line text-gold-light">
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep text-gold-light" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
+        </div>
+        <p class="hero-line [transition-delay:250ms] mt-6 font-serif text-2xl font-light italic sm:text-3xl" data-i18n="closing">Cu drag,</p>
+        <p class="hero-line [transition-delay:500ms] mt-3 font-script text-6xl leading-[1.25] sm:text-8xl">
+          Cătălina<span class="block py-1 font-serif text-[0.7em] leading-[1.3] font-light italic">&amp;</span>Bogdan
+        </p>
+        <p class="hero-line [transition-delay:850ms] mt-6 font-serif text-xl tracking-[0.3em] sm:text-2xl">28 · 05 · 2027</p>
+      </div>
+    </section>
+
+    <!-- 12 · Footer -->
+    <footer class="bg-paper px-6 py-10 text-center">
+      <div class="mx-auto mb-7 flex items-center justify-center gap-5" aria-hidden="true">
+        <span class="h-px w-14 bg-linear-to-r from-transparent to-gold/60"></span>
+        <img src="assets/images/mywedding-art-emblem.png" alt="" width="240" height="173" loading="lazy" class="h-11 w-auto opacity-90" />
+        <span class="h-px w-14 bg-linear-to-l from-transparent to-gold/60"></span>
+      </div>
+      <p class="font-caps text-[0.7rem] tracking-[0.3em] text-muted-foreground uppercase">
+        <span data-i18n="createdBy">Creat de</span>
+        <a href="https://mywedding.art/" target="_blank" rel="noreferrer" class="text-gold-deep">mywedding.art</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
