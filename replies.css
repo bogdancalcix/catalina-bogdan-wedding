@@ -164,6 +164,15 @@
   transform: scaleX(1);
 }
 
+.kpi-box:focus {
+  outline: none;
+}
+
+.kpi-box:focus-visible {
+  outline: 1.5px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
 .kpi-num {
   font-family: var(--font-serif);
   font-weight: 300;
