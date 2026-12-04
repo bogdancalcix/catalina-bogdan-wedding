@@ -169,10 +169,34 @@
   padding-inline: 2.25rem !important;
 }
 
+.ornate-card-pad--hotel {
+  padding-block: 3rem !important;
+}
+
 @media (min-width: 640px) {
   .ornate-card-pad {
     padding-inline: 3.35rem !important;
   }
+
+  .ornate-card-pad--hotel {
+    padding-block: 3.25rem !important;
+  }
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 20px rgba(26, 14, 12, 0.48);
+}
+
+.hills-text-shadow {
+  text-shadow: 0 2px 16px rgba(24, 14, 12, 0.45);
+}
+
+.title-amp {
+  font-family: var(--font-serif);
+  font-size: 0.84em;
+  font-weight: 300;
+  font-style: italic;
+  padding-inline: 0.22em;
 }
 
 /* #5 · Equalized Venue Card Baselines + Whisper Sepia Map Keyline */

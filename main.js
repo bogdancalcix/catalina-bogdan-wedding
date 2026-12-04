@@ -297,7 +297,7 @@
       .split("&")
       .map((part, idx) =>
         idx > 0
-          ? `<span class="px-1 font-serif text-[0.82em] font-light italic">&amp;</span>${esc(part)}`
+          ? `<span class="title-amp">&amp;</span>${esc(part)}`
           : esc(part)
       )
       .join("");

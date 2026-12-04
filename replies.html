@@ -28,7 +28,7 @@
     <header class="salon-topbar">
       <div class="salon-topbar-inner">
         <a href="index.html" class="font-script text-3xl text-cream">Cătălina &amp; Bogdan</a>
-        <a href="index.html" class="font-caps text-xs tracking-[0.25em] text-gold-light uppercase underline decoration-gold/60 underline-offset-4">
+        <a href="index.html" class="salon-back-link font-caps text-xs tracking-[0.25em] text-gold-light uppercase underline underline-offset-4">
           Invitație &rarr;
         </a>
       </div>
@@ -80,10 +80,10 @@
       </section>
 
       <!-- Authenticated Replies Dashboard -->
-      <section id="salon-dashboard" class="bg-cream px-6 py-14 sm:py-20" hidden>
-        <div class="mx-auto max-w-4xl space-y-10">
+      <section id="salon-dashboard" class="salon-dashboard-section bg-cream" hidden>
+        <div class="salon-container">
           <!-- Title & Actions -->
-          <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div class="salon-header-row">
             <div>
               <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase">28 · 05 · 2027 · Dal Contadino</p>
               <h1 class="mt-2 section-heading-couture text-burgundy">Răspunsuri invitați</h1>
@@ -117,23 +117,23 @@
           <div class="salon-kpi-grid">
             <div class="paper-grain shadow-card salon-kpi-card salon-kpi-card--hero">
               <span id="kpi-guests" class="block font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] tracking-[0.22em] text-gold-deep uppercase">Persoane confirmate</span>
+              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Persoane confirmate</span>
             </div>
             <div class="paper-grain shadow-card salon-kpi-card">
               <span id="kpi-yes" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] tracking-[0.22em] text-gold-deep uppercase">Confirmări Da</span>
+              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Confirmări Da</span>
             </div>
             <div class="paper-grain shadow-card salon-kpi-card">
               <span id="kpi-no" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] tracking-[0.22em] text-gold-deep uppercase">Nu pot ajunge</span>
+              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Nu pot ajunge</span>
             </div>
             <div class="paper-grain shadow-card salon-kpi-card">
               <span id="kpi-shuttle" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] tracking-[0.22em] text-gold-deep uppercase">Locuri autocar</span>
+              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Locuri autocar</span>
             </div>
             <div class="paper-grain shadow-card salon-kpi-card">
               <span id="kpi-dietary" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] tracking-[0.22em] text-gold-deep uppercase">Alergii / diete</span>
+              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Alergii / diete</span>
             </div>
           </div>
 
@@ -147,7 +147,7 @@
               <button type="button" class="salon-filter-btn" data-filter="dietary" aria-pressed="false">Alergii</button>
             </div>
 
-            <div class="w-full sm:max-w-xs">
+            <div class="salon-search-wrap">
               <input
                 id="salon-search-input"
                 type="search"
@@ -158,7 +158,7 @@
           </div>
 
           <!-- Replies List -->
-          <div id="replies-list" class="space-y-4" aria-live="polite"></div>
+          <div id="replies-list" class="salon-replies-stack" aria-live="polite"></div>
         </div>
       </section>
     </main>
