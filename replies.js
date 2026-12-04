@@ -71,13 +71,26 @@
     return `M${x1 + r} ${y1} H${x2 - r} A${r} ${r} 0 0 0 ${x2} ${y1 + r} V${y2 - r} A${r} ${r} 0 0 0 ${x2 - r} ${y2} H${x1 + r} A${r} ${r} 0 0 0 ${x1} ${y2 - r} V${y1 + r} A${r} ${r} 0 0 0 ${x1 + r} ${y1} Z`;
   };
 
+  const cornerPipsSvg = (w, h, inset, r, color) => {
+    const d = 2.1;
+    const off = inset + r * 0.34;
+    const pts = [[off, off], [w - off, off], [w - off, h - off], [off, h - off]];
+    return pts
+      .map(
+        ([cx, cy]) =>
+          `<path d="M ${cx.toFixed(1)},${(cy - d).toFixed(1)} L ${(cx + d).toFixed(1)},${cy.toFixed(1)} L ${cx.toFixed(1)},${(cy + d).toFixed(1)} L ${(cx - d).toFixed(1)},${cy.toFixed(1)} Z" fill="${color}" opacity="0.82"></path>`
+      )
+      .join("");
+  };
+
   const paintOrnateFrame = (svg) => {
     const rect = svg.getBoundingClientRect();
     if (rect.width < 40 || rect.height < 40) return;
     const color = svg.getAttribute("data-ornate-frame") || "var(--gold-deep)";
     svg.innerHTML =
       `<path d="${framePath(rect.width, rect.height, 12, 16)}" fill="none" stroke="${color}" stroke-width="1"></path>` +
-      `<path d="${framePath(rect.width, rect.height, 17, 13)}" fill="none" stroke="${color}" stroke-width="0.6" opacity="0.7"></path>`;
+      `<path d="${framePath(rect.width, rect.height, 17, 13)}" fill="none" stroke="${color}" stroke-width="0.6" opacity="0.7"></path>` +
+      cornerPipsSvg(rect.width, rect.height, 12, 16, color);
   };
 
   document.querySelectorAll("svg[data-ornate-frame]").forEach((svg) => {

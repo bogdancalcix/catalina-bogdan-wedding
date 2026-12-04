@@ -1,7 +1,7 @@
 /* ==========================================================================
-   CĂTĂLINA & BOGDAN · 28.05.2027 — Exact Lovable Replica Controller
-   Zero frameworks · Verbatim RO / EN / IT · Exact ResizeObserver SVG frames
-   Zero-Supabase Google Sheets RSVP + local preview storage fallback
+   CĂTĂLINA & BOGDAN · 28.05.2027 — Couture-Refined Replica Controller
+   Zero frameworks · Verbatim RO / EN / IT · Silky crossfade & drawers
+   Print-matched ornate corner pips · Lazy sepia maps · Zero-Supabase RSVP
    ========================================================================== */
 
 (() => {
@@ -284,6 +284,7 @@
     }
   };
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TARGET_MS = Date.UTC(2027, 4, 28, 12, 0, 0);
   let currentLang = "ro";
   let lastSubmittedAttending = true;
@@ -296,7 +297,7 @@
       .split("&")
       .map((part, idx) =>
         idx > 0
-          ? `<span class="px-1 font-serif text-[0.7em] font-light italic">&amp;</span>${esc(part)}`
+          ? `<span class="px-1 font-serif text-[0.82em] font-light italic">&amp;</span>${esc(part)}`
           : esc(part)
       )
       .join("");
@@ -318,47 +319,59 @@
     return "ro";
   };
 
-  const applyLanguage = (lang, updateUrl = true) => {
+  /* #6 · Silky 150ms Language Crossfade */
+  const applyLanguage = (lang, { animate = false, updateUrl = true } = {}) => {
     const t = I18N[lang] || I18N.ro;
     currentLang = lang;
-    document.documentElement.lang = lang;
-    const root = document.getElementById("app-root");
-    if (root) root.setAttribute("lang", lang);
 
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const k = el.getAttribute("data-i18n");
-      if (t[k] !== undefined) el.textContent = t[k];
-    });
+    const commit = () => {
+      document.documentElement.lang = lang;
+      const root = document.getElementById("app-root");
+      if (root) root.setAttribute("lang", lang);
 
-    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-      const k = el.getAttribute("data-i18n-title");
-      if (t[k] !== undefined) el.innerHTML = renderTitleWithAmp(t[k]);
-    });
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k] !== undefined) el.textContent = t[k];
+      });
 
-    document.querySelectorAll("[data-lang]").forEach((a) => {
-      const active = a.getAttribute("data-lang") === lang;
-      a.className = `rounded-full px-3 py-1 font-caps text-xs tracking-[0.2em] uppercase transition-colors ${
-        active ? "bg-gold text-burgundy-deep" : "text-cream/80 hover:text-cream"
-      }`;
-    });
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-title");
+        if (t[k] !== undefined) el.innerHTML = renderTitleWithAmp(t[k]);
+      });
 
-    const gc = document.getElementById("btn-gcal-c");
-    const gr = document.getElementById("btn-gcal-r");
-    if (gc) gc.href = gcalUrl(t.evCeremony, EVENTS.ceremony);
-    if (gr) gr.href = gcalUrl(t.evReception, EVENTS.reception);
+      document.querySelectorAll("[data-lang]").forEach((a) => {
+        const active = a.getAttribute("data-lang") === lang;
+        a.setAttribute("aria-current", active ? "true" : "false");
+      });
 
-    const successEl = document.getElementById("rsvp-success");
-    if (successEl && !successEl.hidden) {
-      document.getElementById("rsvp-thanks").textContent = t.thanks;
-      document.getElementById("rsvp-thanks-body").textContent = lastSubmittedAttending ? t.thanksYes : t.thanksNo;
-    }
+      const gc = document.getElementById("btn-gcal-c");
+      const gr = document.getElementById("btn-gcal-r");
+      if (gc) gc.href = gcalUrl(t.evCeremony, EVENTS.ceremony);
+      if (gr) gr.href = gcalUrl(t.evReception, EVENTS.reception);
 
-    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set("lang", lang);
-        window.history.replaceState(null, "", u.toString());
-      } catch {}
+      const successEl = document.getElementById("rsvp-success");
+      if (successEl && !successEl.hidden) {
+        document.getElementById("rsvp-thanks").textContent = t.thanks;
+        document.getElementById("rsvp-thanks-body").textContent = lastSubmittedAttending ? t.thanksYes : t.thanksNo;
+      }
+
+      if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("lang", lang);
+          window.history.replaceState(null, "", u.toString());
+        } catch {}
+      }
+    };
+
+    if (animate && !prefersReducedMotion) {
+      document.body.classList.add("is-lang-switching");
+      window.setTimeout(() => {
+        commit();
+        document.body.classList.remove("is-lang-switching");
+      }, 150);
+    } else {
+      commit();
     }
   };
 
@@ -367,14 +380,26 @@
       e.preventDefault();
       const target = a.getAttribute("data-lang");
       if (target && target !== currentLang) {
-        applyLanguage(target, true);
+        applyLanguage(target, { animate: true, updateUrl: true });
       }
     });
   });
 
-  applyLanguage(resolveLang(), false);
+  applyLanguage(resolveLang(), { animate: false, updateUrl: false });
 
-  /* 1. Hero Font-Ready Staged Reveal (Exact Lovable behavior) */
+  /* #3 · Floating Hairline Language Bar Scroll Tone Transition */
+  const langBar = document.getElementById("lang-bar");
+  if (langBar) {
+    const syncLangBar = () => {
+      const heroThreshold = Math.max(240, window.innerHeight * 0.72);
+      langBar.classList.toggle("is-scrolled", window.scrollY > heroThreshold);
+    };
+    syncLangBar();
+    window.addEventListener("scroll", syncLangBar, { passive: true });
+    window.addEventListener("resize", syncLangBar, { passive: true });
+  }
+
+  /* 1. Hero Font-Ready Staged Reveal */
   const heroContent = document.getElementById("hero-content");
   const heroScroll = document.getElementById("hero-scroll");
   let heroReady = false;
@@ -408,14 +433,19 @@
   /* 2. Hero Video Reliable Silent Autoplay */
   const heroVideo = document.getElementById("hero-video");
   if (heroVideo) {
-    heroVideo.muted = true;
-    const p = heroVideo.play();
-    if (p && typeof p.catch === "function") p.catch(() => {});
+    if (prefersReducedMotion) {
+      heroVideo.pause();
+    } else {
+      heroVideo.muted = true;
+      const p = heroVideo.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
   }
 
-  /* 3. Scroll Reveals (.reveal[data-shown] & closing banner [data-ready]) */
+  /* 3. Scroll Reveals & Lazy Sepia Google Maps Hydration */
   const revealEls = document.querySelectorAll(".reveal");
   const closingEl = document.getElementById("closing-reveal");
+  const lazyMaps = document.querySelectorAll("iframe[data-src]");
 
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(
@@ -445,18 +475,54 @@
       );
       cObs.observe(closingEl);
     }
+
+    const mapObs = new IntersectionObserver(
+      (entries, mObs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const iframe = entry.target;
+            iframe.src = iframe.getAttribute("data-src");
+            iframe.removeAttribute("data-src");
+            mObs.unobserve(iframe);
+          }
+        });
+      },
+      { rootMargin: "450px 0px" }
+    );
+    lazyMaps.forEach((f) => mapObs.observe(f));
   } else {
     revealEls.forEach((el) => el.setAttribute("data-shown", "true"));
     if (closingEl) closingEl.setAttribute("data-ready", "true");
+    lazyMaps.forEach((f) => {
+      f.src = f.getAttribute("data-src");
+      f.removeAttribute("data-src");
+    });
   }
 
-  /* 4. Exact Double-Border Inverted-Corner SVG Frame (ResizeObserver) */
+  /* #7 · Double-Border Inverted-Corner SVG Frame + Microscopic Corner Diamond Pips */
   const framePath = (w, h, inset, r) => {
     const x1 = inset;
     const x2 = w - inset;
     const y1 = inset;
     const y2 = h - inset;
     return `M${x1 + r} ${y1} H${x2 - r} A${r} ${r} 0 0 0 ${x2} ${y1 + r} V${y2 - r} A${r} ${r} 0 0 0 ${x2 - r} ${y2} H${x1 + r} A${r} ${r} 0 0 0 ${x1} ${y2 - r} V${y1 + r} A${r} ${r} 0 0 0 ${x1 + r} ${y1} Z`;
+  };
+
+  const cornerPipsSvg = (w, h, inset, r, color) => {
+    const d = 2.1;
+    const off = inset + r * 0.34;
+    const pts = [
+      [off, off],
+      [w - off, off],
+      [w - off, h - off],
+      [off, h - off]
+    ];
+    return pts
+      .map(
+        ([cx, cy]) =>
+          `<path d="M ${cx.toFixed(1)},${(cy - d).toFixed(1)} L ${(cx + d).toFixed(1)},${cy.toFixed(1)} L ${cx.toFixed(1)},${(cy + d).toFixed(1)} L ${(cx - d).toFixed(1)},${cy.toFixed(1)} Z" fill="${color}" opacity="0.82"></path>`
+      )
+      .join("");
   };
 
   const paintOrnateFrame = (svg) => {
@@ -467,7 +533,8 @@
     const color = svg.getAttribute("data-ornate-frame") || "var(--gold-deep)";
     svg.innerHTML =
       `<path d="${framePath(w, h, 12, 16)}" fill="none" stroke="${color}" stroke-width="1"></path>` +
-      `<path d="${framePath(w, h, 17, 13)}" fill="none" stroke="${color}" stroke-width="0.6" opacity="0.7"></path>`;
+      `<path d="${framePath(w, h, 17, 13)}" fill="none" stroke="${color}" stroke-width="0.6" opacity="0.7"></path>` +
+      cornerPipsSvg(w, h, 12, 16, color);
   };
 
   const ornateSvgs = document.querySelectorAll("svg[data-ornate-frame]");
@@ -540,7 +607,7 @@
     });
   }
 
-  /* 7. RSVP Form Logic (Zero-Supabase Google Sheets + Local Preview Store) */
+  /* 7. RSVP Form Logic (#6 · Silky Conditional Drawers + Zero-Supabase Storage) */
   const form = document.getElementById("rsvp-form");
   const nameInput = document.getElementById("rsvp-name");
   const attendBtns = Array.from(document.querySelectorAll("[data-attend]"));
@@ -571,9 +638,15 @@
     }`;
   };
 
+  const setDrawerOpen = (el, open) => {
+    if (!el) return;
+    el.classList.toggle("is-open", open);
+    el.setAttribute("aria-hidden", open ? "false" : "true");
+  };
+
   const syncConditional = () => {
-    if (attendingFields) attendingFields.hidden = attending !== true;
-    if (companionsField) companionsField.hidden = !(attending === true && guestCount > 1);
+    setDrawerOpen(attendingFields, attending === true);
+    setDrawerOpen(companionsField, attending === true && guestCount > 1);
     if (countVal) countVal.textContent = String(guestCount);
   };
 
