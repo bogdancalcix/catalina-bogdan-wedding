@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cătălina &amp; Bogdan · Răspunsuri RSVP</title>
+  <title>Bogdan &amp; Cătălina · Răspunsuri</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#5a1a26" />
 
-  <!-- Exact Lovable Fonts -->
+  <!-- Fonts: Cormorant Garamond · Cormorant SC · Pinyon Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Cormorant+SC:wght@400;500&amp;family=Pinyon+Script&amp;display=block" />
@@ -22,159 +22,128 @@
   <link rel="stylesheet" href="couture.css" />
   <link rel="stylesheet" href="replies.css" />
 </head>
-<body class="bg-cream text-ink">
-  <div class="salon-shell">
-    <!-- Top Bar -->
-    <header class="salon-topbar">
-      <div class="salon-topbar-inner">
-        <a href="index.html" class="font-script text-3xl text-cream">Cătălina &amp; Bogdan</a>
-        <a href="index.html" class="salon-back-link font-caps text-xs tracking-[0.25em] text-gold-light uppercase underline underline-offset-4">
-          Invitație &rarr;
-        </a>
-      </div>
-    </header>
+<body class="replies-body paper-grain text-ink">
+  <main class="replies-main">
+    <!-- Password Gate (Venetian Velvet Burgundy + Ornate Double-Gold Card) -->
+    <section id="salon-gate" class="gate-section linen">
+      <div class="paper-grain shadow-card ornate-card-pad relative w-full max-w-lg py-14">
+        <svg class="pointer-events-none absolute inset-0 h-full w-full" data-ornate-frame="var(--gold-deep)" aria-hidden="true"></svg>
 
-    <main class="salon-main">
-      <!-- Password Gate (Venetian Velvet Burgundy + Ornate Double-Gold Card) -->
-      <section id="salon-gate" class="linen px-6 py-20 sm:py-28">
-        <div class="paper-grain shadow-card ornate-card-pad relative mx-auto max-w-lg py-14">
-          <svg class="pointer-events-none absolute inset-0 h-full w-full" data-ornate-frame="var(--gold-deep)" aria-hidden="true"></svg>
-
-          <div class="mb-10 text-center">
-            <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase">28 · 05 · 2027 · Privat</p>
-            <h1 class="mt-2 section-heading-couture text-burgundy">Răspunsuri RSVP</h1>
-            <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-4" aria-hidden="true">
-              <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
-              <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
-              <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
-              <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
-              <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
-            </svg>
-          </div>
-
-          <form id="gate-form" class="space-y-8" novalidate>
-            <label class="block">
-              <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase">Parolă</span>
-              <input
-                id="salon-password"
-                type="password"
-                autocomplete="current-password"
-                class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink focus:border-burgundy focus:outline-hidden"
-                required
-              />
-            </label>
-
-            <p id="gate-error" role="alert" class="text-center text-destructive" hidden></p>
-
-            <button
-              type="submit"
-              id="gate-submit"
-              class="w-full bg-burgundy py-4 font-caps text-sm tracking-[0.3em] text-cream uppercase transition-colors hover:bg-burgundy-deep disabled:opacity-60"
-            >Intră</button>
-
-            <p id="gate-preview-hint" class="text-center font-serif text-base italic text-muted-foreground" hidden>
-              Mod preview local — parola de test este <strong>28052027</strong>.
-            </p>
-          </form>
+        <div class="mb-10 text-center">
+          <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase">Bogdan &amp; Cătălina · 28.05.2027</p>
+          <h1 class="mt-2 font-script text-5xl leading-tight text-burgundy sm:text-6xl">Răspunsuri</h1>
+          <svg viewBox="0 0 240 24" class="mx-auto h-5 w-52 text-gold-deep mt-3" aria-hidden="true">
+            <path d="M0 12 H92" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M148 12 H240" stroke="currentColor" stroke-width="0.8"></path>
+            <path d="M120 3 C 112 8, 112 16, 120 21 C 128 16, 128 8, 120 3 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M96 12 C 104 6, 110 6, 114 12 C 110 18, 104 18, 96 12 Z" fill="currentColor" opacity="0.5"></path>
+            <path d="M144 12 C 136 6, 130 6, 126 12 C 130 18, 136 18, 144 12 Z" fill="currentColor" opacity="0.5"></path>
+          </svg>
         </div>
-      </section>
 
-      <!-- Authenticated Replies Dashboard -->
-      <section id="salon-dashboard" class="salon-dashboard-section bg-cream" hidden>
-        <div class="salon-container">
-          <!-- Title & Actions -->
-          <div class="salon-header-row">
-            <div>
-              <p class="font-caps text-xs tracking-[0.3em] text-gold-deep uppercase">28 · 05 · 2027 · Dal Contadino</p>
-              <h1 class="mt-2 section-heading-couture text-burgundy">Răspunsuri invitați</h1>
-            </div>
+        <form id="gate-form" class="space-y-8" novalidate>
+          <label class="block">
+            <span class="font-caps text-xs tracking-[0.25em] text-gold-deep uppercase">Parolă</span>
+            <input
+              id="salon-password"
+              type="password"
+              autocomplete="current-password"
+              class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink focus:border-burgundy focus:outline-hidden"
+              required
+            />
+          </label>
 
-            <div class="salon-actions">
-              <button
-                type="button"
-                id="btn-refresh"
-                class="border border-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
-              >Actualizează</button>
-              <button
-                type="button"
-                id="btn-export"
-                class="salon-actions-primary bg-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-cream uppercase transition-colors hover:bg-burgundy-deep"
-              >Export CSV &darr;</button>
-              <button
-                type="button"
-                id="btn-lock"
-                class="border border-burgundy px-5 py-2.5 font-caps text-xs tracking-[0.25em] text-burgundy uppercase transition-colors hover:bg-burgundy hover:text-cream"
-              >Blochează</button>
-            </div>
-          </div>
+          <p id="gate-error" role="alert" class="text-center text-destructive" hidden></p>
 
-          <!-- Local Preview Notice -->
-          <div id="demo-banner" class="salon-demo-note" hidden>
-            <strong>Mod preview local:</strong> Afișează răspunsurile salvate în acest browser (plus câteva exemple demonstrative dacă nu ai trimis încă unul). Conectează gratuit Google Sheets din <code>rsvp-backend/SETUP.md</code> pentru sincronizare live pe toate dispozitivele cu parolă verificată pe server.
-          </div>
+          <button
+            type="submit"
+            id="gate-submit"
+            class="w-full bg-burgundy py-4 font-caps text-sm tracking-[0.3em] text-cream uppercase transition-colors hover:bg-burgundy-deep disabled:opacity-60"
+          >Intră</button>
 
-          <!-- KPI Summary Strip -->
-          <div class="salon-kpi-grid">
-            <div class="paper-grain shadow-card salon-kpi-card salon-kpi-card--hero">
-              <span id="kpi-guests" class="block font-serif text-4xl font-light tabular-nums text-burgundy sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Persoane confirmate</span>
-            </div>
-            <div class="paper-grain shadow-card salon-kpi-card">
-              <span id="kpi-yes" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Confirmări Da</span>
-            </div>
-            <div class="paper-grain shadow-card salon-kpi-card">
-              <span id="kpi-no" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Nu pot ajunge</span>
-            </div>
-            <div class="paper-grain shadow-card salon-kpi-card">
-              <span id="kpi-shuttle" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Locuri autocar</span>
-            </div>
-            <div class="paper-grain shadow-card salon-kpi-card">
-              <span id="kpi-dietary" class="block font-serif text-4xl font-light tabular-nums text-ink sm:text-5xl">0</span>
-              <span class="mt-1 block font-caps text-[11px] salon-kpi-label text-gold-deep uppercase">Alergii / diete</span>
-            </div>
-          </div>
-
-          <!-- Filters & Search -->
-          <div class="salon-toolbar">
-            <div class="salon-filters" role="group" aria-label="Filtrează răspunsurile">
-              <button type="button" class="salon-filter-btn" data-filter="all" aria-pressed="true">Toate</button>
-              <button type="button" class="salon-filter-btn" data-filter="yes" aria-pressed="false">Confirmate</button>
-              <button type="button" class="salon-filter-btn" data-filter="no" aria-pressed="false">Refuzate</button>
-              <button type="button" class="salon-filter-btn" data-filter="shuttle" aria-pressed="false">Autocar</button>
-              <button type="button" class="salon-filter-btn" data-filter="dietary" aria-pressed="false">Alergii</button>
-            </div>
-
-            <div class="salon-search-wrap">
-              <input
-                id="salon-search-input"
-                type="search"
-                placeholder="Caută nume, însoțitori, alergii…"
-                class="w-full border-0 border-b border-gold-deep/50 bg-transparent px-0 py-2 font-serif text-lg text-ink placeholder:text-muted-foreground/60 focus:border-burgundy focus:outline-hidden"
-              />
-            </div>
-          </div>
-
-          <!-- Replies List -->
-          <div id="replies-list" class="salon-replies-stack" aria-live="polite"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Exact Lovable Footer -->
-    <footer class="bg-paper px-6 py-10 text-center">
-      <div class="mx-auto mb-7 flex items-center justify-center gap-5" aria-hidden="true">
-        <span class="h-px w-14 bg-linear-to-r from-transparent to-gold/60"></span>
-        <img src="assets/la-couronne-gold.svg" alt="" width="44" height="32" loading="lazy" class="h-10 w-auto opacity-90" />
-        <span class="h-px w-14 bg-linear-to-l from-transparent to-gold/60"></span>
+          <p id="gate-preview-hint" class="text-center font-serif text-base italic text-muted-foreground" hidden>
+            Mod preview local — parola de test este <strong>28052027</strong>.
+          </p>
+        </form>
       </div>
-      <p class="font-caps text-[0.7rem] tracking-[0.3em] text-muted-foreground uppercase">
-        Creat de <a href="https://mywedding.art/" target="_blank" rel="noreferrer" class="text-gold-deep">mywedding.art</a>
-      </p>
-    </footer>
-  </div>
+
+      <a href="index.html" class="gate-back-link">&larr; Înapoi la invitație</a>
+    </section>
+
+    <!-- Authenticated Minimal Heirloom Replies Ledger -->
+    <section id="salon-dashboard" class="ledger-section" hidden>
+      <div class="ledger-wrap">
+        <!-- Header Row -->
+        <header class="ledger-head">
+          <h1 class="ledger-title">Răspunsuri</h1>
+
+          <div class="ledger-actions">
+            <button type="button" id="btn-refresh" class="ledger-btn ledger-btn--outline">Reîncarcă</button>
+            <button type="button" id="btn-export" class="ledger-btn ledger-btn--solid">Descarcă</button>
+          </div>
+        </header>
+
+        <!-- 4 Equal Hairline KPI Boxes (Click any box to filter) -->
+        <div class="ledger-kpis" role="group" aria-label="Sumar și filtrare">
+          <button type="button" class="kpi-box" data-filter="yes" aria-pressed="false">
+            <span id="kpi-yes" class="kpi-num">0</span>
+            <span class="kpi-label">Vin</span>
+          </button>
+          <button type="button" class="kpi-box" data-filter="no" aria-pressed="false">
+            <span id="kpi-no" class="kpi-num">0</span>
+            <span class="kpi-label">Nu vin</span>
+          </button>
+          <button type="button" class="kpi-box" data-filter="all" aria-pressed="true">
+            <span id="kpi-guests" class="kpi-num">0</span>
+            <span class="kpi-label">Total invitați</span>
+          </button>
+          <button type="button" class="kpi-box" data-filter="shuttle" aria-pressed="false">
+            <span id="kpi-shuttle" class="kpi-num">0</span>
+            <span class="kpi-label">Cu autocarul</span>
+          </button>
+        </div>
+
+        <!-- Subtle Preview Mode Notice (Only visible before Google Sheets is connected) -->
+        <div id="demo-banner" class="ledger-preview-note" hidden>
+          <strong>Mod preview local:</strong> Afișează răspunsurile salvate în browser (plus exemple demonstrative). Conectează Google Sheets din <code>rsvp-backend/SETUP.md</code> pentru sincronizare live cu parolă verificată pe server.
+        </div>
+
+        <!-- Whisper Subbar: Subtle Nav & Filter Info + Minimal Hairline Search -->
+        <div class="ledger-subbar">
+          <div class="ledger-meta-links">
+            <a href="index.html" class="ledger-micro-link">&larr; Invitație</a>
+            <span class="ledger-dot" aria-hidden="true">&middot;</span>
+            <button type="button" id="btn-lock" class="ledger-micro-link">Blochează</button>
+            <span id="filter-status-sep" class="ledger-dot" hidden aria-hidden="true">&middot;</span>
+            <button type="button" id="btn-clear-filter" class="ledger-micro-link ledger-micro-link--active" hidden>Toate răspunsurile</button>
+          </div>
+
+          <input
+            id="salon-search-input"
+            type="search"
+            class="ledger-search"
+            placeholder="Caută invitat, însoțitori, meniu…"
+            aria-label="Caută invitat, însoțitori, meniu"
+          />
+        </div>
+
+        <!-- Guest Reply Cards -->
+        <div id="replies-list" class="ledger-list" aria-live="polite"></div>
+
+        <!-- Quiet Colophon -->
+        <footer class="ledger-footer">
+          <div class="mx-auto mb-5 flex items-center justify-center gap-5" aria-hidden="true">
+            <span class="h-px w-14 bg-linear-to-r from-transparent to-gold/60"></span>
+            <img src="assets/la-couronne-gold.svg" alt="" width="40" height="29" loading="lazy" class="h-9 w-auto opacity-85" />
+            <span class="h-px w-14 bg-linear-to-l from-transparent to-gold/60"></span>
+          </div>
+          <p class="font-caps text-[0.7rem] tracking-[0.3em] text-muted-foreground uppercase">
+            Bogdan &amp; Cătălina · 28.05.2027
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
 
   <script src="replies.js" defer></script>
 </body>

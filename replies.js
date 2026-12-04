@@ -1,7 +1,7 @@
 /* ==========================================================================
-   CĂTĂLINA & BOGDAN · Private RSVP Replies Controller (Exact Lovable Aesthetic)
+   BOGDAN & CĂTĂLINA · 28.05.2027 — Minimal Heirloom RSVP Ledger Controller
    Zero-Supabase · Server-checked password via Google Apps Script Web App
-   Includes local preview store when RSVP_API_URL is unconfigured.
+   Interactive KPI filtering · Exact DD.MM.YYYY, HH:MM:SS timestamps · CSV
    ========================================================================== */
 
 (() => {
@@ -14,43 +14,43 @@
   const SAMPLE_PREVIEW_REPLIES = [
     {
       id: "sample_1",
-      submitted_at: "2026-12-03T18:24:00.000Z",
-      full_name: "Elena & Andrei Ionescu",
+      submitted_at: "2026-12-03T23:54:06.000Z",
+      full_name: "Alina Bostan",
       attending: true,
-      guest_count: 2,
-      guest_names: "Andrei Ionescu",
-      dietary: "Fără lactoză (Elena)",
+      guest_count: 1,
+      guest_names: "",
+      dietary: "",
       shuttle: true,
-      message: "Abia așteptăm să dansăm sub cerul liber în Colli Euganei! Vă îmbrățișăm cu mult drag.",
+      message: "Multă răbdare și un proces cât mai frumos pentru pregătirile de nuntă! Mă bucur mult că voi face parte din povestea acestei zile speciale!",
       lang: "ro"
     },
     {
       id: "sample_2",
-      submitted_at: "2026-12-03T15:10:00.000Z",
+      submitted_at: "2026-12-03T21:07:54.000Z",
+      full_name: "Birca Corina",
+      attending: true,
+      guest_count: 2,
+      guest_names: "Filimon Dan",
+      dietary: "Nu",
+      shuttle: false,
+      message: "Abia așteptăm ziua voastră!",
+      lang: "ro"
+    },
+    {
+      id: "sample_3",
+      submitted_at: "2026-12-03T18:09:14.000Z",
       full_name: "Marco Bellini",
       attending: true,
       guest_count: 2,
       guest_names: "Giulia Ferretti",
-      dietary: "",
-      shuttle: false,
+      dietary: "Fără lactoză",
+      shuttle: true,
       message: "Che meraviglia Dal Contadino! Non vediamo l'ora di festeggiare con voi.",
       lang: "it"
     },
     {
-      id: "sample_3",
-      submitted_at: "2026-12-02T20:45:00.000Z",
-      full_name: "Claire & Thomas Laurent",
-      attending: true,
-      guest_count: 2,
-      guest_names: "Thomas Laurent",
-      dietary: "Vegetarian (Claire)",
-      shuttle: true,
-      message: "So honored to be part of your weekend in Padova. Flights to Marco Polo already booked!",
-      lang: "en"
-    },
-    {
       id: "sample_4",
-      submitted_at: "2026-12-01T11:12:00.000Z",
+      submitted_at: "2026-12-02T14:20:00.000Z",
       full_name: "Radu Marinescu",
       attending: false,
       guest_count: 0,
@@ -62,7 +62,7 @@
     }
   ];
 
-  /* Exact Lovable Ornate Double-Border Frame (ResizeObserver) */
+  /* Ornate Double-Border Inverted-Corner Frame + Corner Diamond Pips */
   const framePath = (w, h, inset, r) => {
     const x1 = inset;
     const x2 = w - inset;
@@ -110,16 +110,17 @@
   const demoBanner = document.getElementById("demo-banner");
   const repliesList = document.getElementById("replies-list");
   const searchInput = document.getElementById("salon-search-input");
-  const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
+  const kpiBtns = Array.from(document.querySelectorAll(".kpi-box[data-filter]"));
+  const filterStatusSep = document.getElementById("filter-status-sep");
+  const clearFilterBtn = document.getElementById("btn-clear-filter");
   const refreshBtn = document.getElementById("btn-refresh");
   const exportBtn = document.getElementById("btn-export");
   const lockBtn = document.getElementById("btn-lock");
 
-  const kpiGuests = document.getElementById("kpi-guests");
   const kpiYes = document.getElementById("kpi-yes");
   const kpiNo = document.getElementById("kpi-no");
+  const kpiGuests = document.getElementById("kpi-guests");
   const kpiShuttle = document.getElementById("kpi-shuttle");
-  const kpiDietary = document.getElementById("kpi-dietary");
 
   let activePassword = "";
   let allReplies = [];
@@ -138,17 +139,14 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
-  const formatDate = (iso) => {
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  /* Clean European timestamp: DD.MM.YYYY, HH:MM:SS */
+  const formatTimestamp = (iso) => {
     if (!iso) return "";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return String(iso);
-    return d.toLocaleDateString("ro-RO", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
-    });
+    return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}, ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
   };
 
   const normalizeRow = (r) => ({
@@ -197,29 +195,35 @@
   };
 
   const updateKPIs = (rows) => {
-    let confirmedGuests = 0;
-    let attendingCount = 0;
-    let decliningCount = 0;
+    let attendingParties = 0;
+    let decliningParties = 0;
+    let totalGuests = 0;
     let shuttleSeats = 0;
-    let dietaryCount = 0;
 
     rows.forEach((r) => {
       if (r.attending) {
-        attendingCount += 1;
+        attendingParties += 1;
         const count = Math.max(1, r.guest_count);
-        confirmedGuests += count;
+        totalGuests += count;
         if (r.shuttle) shuttleSeats += count;
-        if (r.dietary) dietaryCount += 1;
       } else {
-        decliningCount += 1;
+        decliningParties += 1;
       }
     });
 
-    if (kpiGuests) kpiGuests.textContent = String(confirmedGuests);
-    if (kpiYes) kpiYes.textContent = String(attendingCount);
-    if (kpiNo) kpiNo.textContent = String(decliningCount);
+    if (kpiYes) kpiYes.textContent = String(attendingParties);
+    if (kpiNo) kpiNo.textContent = String(decliningParties);
+    if (kpiGuests) kpiGuests.textContent = String(totalGuests);
     if (kpiShuttle) kpiShuttle.textContent = String(shuttleSeats);
-    if (kpiDietary) kpiDietary.textContent = String(dietaryCount);
+  };
+
+  const syncFilterUI = () => {
+    kpiBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === activeFilter ? "true" : "false");
+    });
+    const isFiltered = activeFilter !== "all";
+    if (filterStatusSep) filterStatusSep.hidden = !isFiltered;
+    if (clearFilterBtn) clearFilterBtn.hidden = !isFiltered;
   };
 
   const getFilteredReplies = () => {
@@ -228,7 +232,6 @@
       if (activeFilter === "yes" && !r.attending) return false;
       if (activeFilter === "no" && r.attending) return false;
       if (activeFilter === "shuttle" && !(r.attending && r.shuttle)) return false;
-      if (activeFilter === "dietary" && !(r.attending && r.dietary)) return false;
       if (q) {
         const hay = `${r.full_name} ${r.guest_names} ${r.dietary} ${r.message} ${r.lang}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -242,54 +245,46 @@
     const rows = getFilteredReplies();
 
     if (!rows.length) {
-      repliesList.innerHTML = `<div class="paper-grain shadow-card px-6 py-12 text-center font-serif text-xl italic text-muted-foreground">Niciun răspuns pentru acest filtru.</div>`;
+      repliesList.innerHTML = `<div class="ledger-empty">Niciun răspuns pentru această selecție.</div>`;
       return;
     }
 
     repliesList.innerHTML = rows
       .map((r) => {
         const count = Math.max(1, r.guest_count);
-        const guestLabel = r.attending ? `${count} ${count === 1 ? "persoană" : "persoane"}` : "";
+        const metaParts = [formatTimestamp(r.submitted_at), r.lang];
+        if (r.attending) {
+          metaParts.push(r.shuttle ? "autocar" : "fără autocar");
+        }
 
-        const detailsHtml = r.attending
-          ? `
-            <div class="reply-details">
-              <div>
-                <span class="block font-caps text-[11px] tracking-[0.2em] text-gold-deep uppercase">Însoțitori</span>
-                <span class="font-serif text-lg text-ink">${r.guest_names ? esc(r.guest_names) : "—"}</span>
-              </div>
-              <div>
-                <span class="block font-caps text-[11px] tracking-[0.2em] text-gold-deep uppercase">Alergii / diete</span>
-                <span class="font-serif text-lg text-ink">${r.dietary ? esc(r.dietary) : "Fără mențiuni"}</span>
-              </div>
-              <div>
-                <span class="block font-caps text-[11px] tracking-[0.2em] text-gold-deep uppercase">Autocar</span>
-                <span class="font-serif text-lg text-ink">${r.shuttle ? "Da · Autocar Padova" : "Nu · Vin singuri"}</span>
-              </div>
-            </div>
-          `
-          : "";
+        const badgeHtml = r.attending
+          ? `<span class="status-tag status-tag--yes">VINE &middot; ${count}</span>`
+          : `<span class="status-tag status-tag--no">NU VINE</span>`;
 
-        const noteHtml = r.message
-          ? `<blockquote class="reply-note">„${esc(r.message)}”</blockquote>`
+        const fieldLines = [];
+        if (r.attending && r.guest_names) {
+          fieldLines.push(`<p><span class="guest-field-label">Însoțitori:</span> ${esc(r.guest_names)}</p>`);
+        }
+        if (r.attending && r.dietary) {
+          fieldLines.push(`<p><span class="guest-field-label">Meniu:</span> ${esc(r.dietary)}</p>`);
+        }
+        const fieldsHtml = fieldLines.length ? `<div class="guest-fields">${fieldLines.join("")}</div>` : "";
+
+        const quoteHtml = r.message
+          ? `<p class="guest-quote">„${esc(r.message)}”</p>`
           : "";
 
         return `
-          <article class="paper-grain shadow-card reply-card">
-            <div class="reply-head">
-              <h2 class="font-serif text-2xl text-burgundy">${esc(r.full_name)}</h2>
-              <div class="reply-badges">
-                <span class="reply-badge ${r.attending ? "reply-badge--yes" : "reply-badge--no"}">
-                  ${r.attending ? "Confirmă" : "Nu poate ajunge"}
-                </span>
-                ${r.attending ? `<span class="reply-badge reply-badge--meta">${esc(guestLabel)}</span>` : ""}
-                ${r.attending && r.shuttle ? `<span class="reply-badge reply-badge--meta">Autocar</span>` : ""}
-                <span class="reply-badge reply-badge--meta">${esc(r.lang)}</span>
+          <article class="guest-card">
+            <div class="guest-card-top">
+              <div>
+                <h2 class="guest-name">${esc(r.full_name)}</h2>
+                <p class="guest-meta">${esc(metaParts.filter(Boolean).join(" · "))}</p>
               </div>
+              ${badgeHtml}
             </div>
-            ${detailsHtml}
-            ${noteHtml}
-            <p class="font-caps text-[11px] tracking-[0.2em] text-muted-foreground uppercase">${esc(formatDate(r.submitted_at))}</p>
+            ${fieldsHtml}
+            ${quoteHtml}
           </article>
         `;
       })
@@ -300,6 +295,7 @@
     const rows = await fetchReplies(password);
     allReplies = rows.sort((a, b) => Date.parse(b.submitted_at || 0) - Date.parse(a.submitted_at || 0));
     updateKPIs(allReplies);
+    syncFilterUI();
     renderReplies();
   };
 
@@ -336,13 +332,22 @@
     });
   }
 
-  filterBtns.forEach((btn) => {
+  kpiBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeFilter = btn.getAttribute("data-filter") || "all";
-      filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      const target = btn.getAttribute("data-filter") || "all";
+      activeFilter = activeFilter === target && target !== "all" ? "all" : target;
+      syncFilterUI();
       renderReplies();
     });
   });
+
+  if (clearFilterBtn) {
+    clearFilterBtn.addEventListener("click", () => {
+      activeFilter = "all";
+      syncFilterUI();
+      renderReplies();
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", () => {
@@ -355,25 +360,25 @@
     refreshBtn.addEventListener("click", async () => {
       if (!activePassword) return;
       refreshBtn.disabled = true;
-      refreshBtn.textContent = "Se actualizează…";
+      refreshBtn.textContent = "Se încarcă…";
       try {
         await loadAndRender(activePassword);
       } finally {
         refreshBtn.disabled = false;
-        refreshBtn.textContent = "Actualizează";
+        refreshBtn.textContent = "Reîncarcă";
       }
     });
   }
 
   if (exportBtn) {
     exportBtn.addEventListener("click", () => {
-      const headers = ["Data", "Nume", "Confirmă", "Persoane", "Însoțitori", "Alergii / diete", "Autocar", "Mesaj", "Limba"];
+      const headers = ["Data", "Nume", "Vine", "Persoane", "Însoțitori", "Meniu", "Autocar", "Mesaj", "Limba"];
       const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [
         headers.map(csvEsc).join(","),
         ...allReplies.map((r) =>
           [
-            r.submitted_at,
+            formatTimestamp(r.submitted_at),
             r.full_name,
             r.attending ? "Da" : "Nu",
             r.attending ? Math.max(1, r.guest_count) : 0,
@@ -391,7 +396,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `catalina-bogdan-rsvps-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `bogdan-catalina-rsvps-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -403,6 +408,9 @@
     lockBtn.addEventListener("click", () => {
       activePassword = "";
       allReplies = [];
+      activeFilter = "all";
+      searchQuery = "";
+      if (searchInput) searchInput.value = "";
       if (passwordInput) passwordInput.value = "";
       dashboard.hidden = true;
       gateSection.hidden = false;

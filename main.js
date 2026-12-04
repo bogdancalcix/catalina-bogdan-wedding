@@ -96,8 +96,8 @@
       calApple: "Apple / Outlook",
       calGoogleC: "Google · Cununia",
       calGoogleR: "Google · Petrecerea",
-      evCeremony: "Cununia religioasă · Cătălina & Bogdan",
-      evReception: "Nunta Cătălina & Bogdan · Dal Contadino",
+      evCeremony: "Cununia religioasă · Bogdan & Cătălina",
+      evReception: "Nunta Bogdan & Cătălina · Dal Contadino",
       closing: "Cu drag,",
       createdBy: "Creat de"
     },
@@ -180,8 +180,8 @@
       calApple: "Apple / Outlook",
       calGoogleC: "Google · Ceremony",
       calGoogleR: "Google · Celebration",
-      evCeremony: "Religious ceremony · Cătălina & Bogdan",
-      evReception: "Cătălina & Bogdan's wedding · Dal Contadino",
+      evCeremony: "Religious ceremony · Bogdan & Cătălina",
+      evReception: "Bogdan & Cătălina's wedding · Dal Contadino",
       closing: "With love,",
       createdBy: "Created by"
     },
@@ -264,8 +264,8 @@
       calApple: "Apple / Outlook",
       calGoogleC: "Google · Cerimonia",
       calGoogleR: "Google · Ricevimento",
-      evCeremony: "Cerimonia religiosa · Cătălina & Bogdan",
-      evReception: "Matrimonio di Cătălina & Bogdan · Dal Contadino",
+      evCeremony: "Cerimonia religiosa · Bogdan & Cătălina",
+      evReception: "Matrimonio di Bogdan & Cătălina · Dal Contadino",
       closing: "Con affetto,",
       createdBy: "Creato da"
     }
@@ -308,7 +308,7 @@
       text: title,
       dates: `${ev.start}/${ev.end}`,
       location: ev.location,
-      details: "Cătălina & Bogdan"
+      details: "Bogdan & Cătălina"
     }).toString()}`;
 
   const resolveLang = () => {
@@ -579,12 +579,12 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Catalina & Bogdan//Wedding//RO",
+        "PRODID:-//Bogdan & Catalina//Wedding//RO",
         "CALSCALE:GREGORIAN",
         ...list.map((ev) =>
           [
             "BEGIN:VEVENT",
-            `UID:${ev.uid}@catalina-bogdan`,
+            `UID:${ev.uid}@bogdan-catalina`,
             "DTSTAMP:20261203T000000Z",
             `DTSTART:${ev.start}`,
             `DTEND:${ev.end}`,
@@ -599,7 +599,7 @@
       const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = "catalina-bogdan-28-05-2027.ics";
+      a.download = "bogdan-catalina-28-05-2027.ics";
       document.body.appendChild(a);
       a.click();
       a.remove();

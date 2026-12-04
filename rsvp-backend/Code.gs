@@ -1,5 +1,5 @@
 /**
- * Cătălina & Bogdan · 28.05.2027 — Zero-Supabase RSVP Backend
+ * Bogdan & Cătălina · 28.05.2027 — Zero-Supabase RSVP Backend
  * Host: Free Google Sheets + Google Apps Script Web App
  *
  * Security:

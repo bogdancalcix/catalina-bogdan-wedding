@@ -4,7 +4,7 @@ Your invitation (`index.html`) and private password-protected RSVP Salon (`repli
 
 ## Step-by-Step
 
-1. Create a new blank **Google Sheet** (name it e.g. `Catalina & Bogdan — RSVPs`).
+1. Create a new blank **Google Sheet** (name it e.g. `Bogdan & Catalina — RSVPs`).
 2. In the top menu, click **Extensions → Apps Script**.
 3. Delete the placeholder code and paste the entire contents of `rsvp-backend/Code.gs`.
 4. Click the **Project Settings** (gear icon) → **Script Properties → Add script property**:
