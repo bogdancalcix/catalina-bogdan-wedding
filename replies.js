@@ -7,7 +7,8 @@
 (() => {
   "use strict";
 
-  const RSVP_API_URL = "";
+  const RSVP_API_URL = "https://gfkpxyxgrfaumyqalgpg.supabase.co/functions/v1/mywedding-api";
+  const WEDDING_SLUG = "bogdan-catalina";
   const LOCAL_STORAGE_KEY = "cb_rsvp_replies_v1";
   const PREVIEW_PASSCODE = "28052027"; // Preview mode only (never used when RSVP_API_URL is live)
 
@@ -172,13 +173,15 @@
     if (RSVP_API_URL) {
       const res = await fetch(RSVP_API_URL, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "list", password })
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ action: "list_rsvps", wedding_slug: WEDDING_SLUG, password })
       });
-      if (!res.ok) throw new Error("network");
-      const data = await res.json();
-      if (!data || data.ok === false) {
-        throw new Error(data && data.error === "unauthorized" ? "unauthorized" : "server");
+      const data = await res.json().catch(() => null);
+      if (res.status === 401 || (data && data.error === "unauthorized")) {
+        throw new Error("unauthorized");
+      }
+      if (!res.ok || !data || data.ok === false) {
+        throw new Error("server");
       }
       return Array.isArray(data.replies) ? data.replies.map(normalizeRow) : [];
     }
